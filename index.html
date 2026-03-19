@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Mjerenje kvaliteta vode</title>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+(function(){
+    emailjs.init("ryJyiv9zkVOC4X4oZ");
+})();
+</script>
+
+<style>
+/* --- GLOBAL --- */
+*{
+    box-sizing: border-box; /* padding i border ne pomjeraju širinu elemenata */
+}
+
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color:#e0f0ff;
+    padding-top:80px; /* prostor ispod fiksnog navbar-a */
+}
+
+h1,h2,h3,p{
+    margin:0;
+    padding:0;
+}
+
+/* --- NAVBAR --- */
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(10,25,80,0.85);
+    backdrop-filter: blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    border-bottom:1px solid #3f7fcf;
+    flex-wrap: wrap; /* dozvoljava linkovima da se spuste */
+}
+
+.navbar img{
+    max-height:50px; /* logo nikad neće biti previsok */
+    width:auto;
+    object-fit: contain;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+    flex-wrap: wrap; /* linkovi prelaze u novi red ako nema mjesta */
+}
+
+.nav-links a{
+    color:#e0f0ff;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#a8d0ff;
+}
+
+/* --- HEADER --- */
+header{
+    padding:150px 20px 80px;
+    text-align:center;
+    background: linear-gradient(180deg, #2a5298 0%, #1e3c72 100%);
+}
+
+header h1{
+    font-size:46px;
+    font-weight:700;
+    color:#cce6ff;
+    margin-bottom:20px;
+}
+
+header p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* --- SECTION GENERAL --- */
+section{
+    padding:80px 20px;
+}
+
+.section-box{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(10,25,80,0.3);
+    padding:50px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:32px;
+    color:#a8d0ff;
+}
+
+/* --- PROIZVOD / INFO --- */
+.proizvod{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.proizvod img{
+    width:50%;
+    border-radius:20px;
+    border:3px solid #3f7fcf;
+}
+
+.proizvod div{
+    width:50%;
+    color:#e0f0ff;
+}
+
+/* --- AKTIVNOSTI GRID --- */
+#aktivnostiContainer{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.aktivnost{
+    background:rgba(20,45,90,0.35);
+    padding:25px;
+    border-radius:18px;
+    transition:0.3s;
+    border:1px solid #3f7fcf;
+}
+
+.aktivnost:hover{
+    transform:translateY(-8px);
+    background:rgba(20,45,90,0.6);
+}
+
+.aktivnost h3{
+    margin-top:0;
+    color:#cce6ff;
+}
+
+.aktivnost p{
+    color:#e0f0ff;
+}
+
+/* --- SLIDER --- */
+.slider{
+    position:relative;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.slider img{
+    max-width:300px;
+    height:auto;
+    border-radius:10px;
+    display:block;
+    margin:auto;
+}
+
+.slider button{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(50,90,160,0.7);
+    color:white;
+    border:none;
+    font-size:24px;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.slider button:hover{
+    background:rgba(50,120,200,0.8);
+}
+
+.slider .prev{ left:10px; }
+.slider .next{ right:10px; }
+
+/* --- KAKO RADI TIMELINE --- */
+.kako-radi{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.korak{
+    background:rgba(20,45,90,0.3);
+    padding:25px;
+    border-left:5px solid #3f7fcf;
+    border-radius:12px;
+    color:#e0f0ff;
+}
+
+/* --- KONTAKT --- */
+#kontakt form{
+    max-width:600px;
+    margin:auto;
+    background:rgba(20,45,90,0.35);
+    padding:40px;
+    border-radius:20px;
+    border:1px solid #3f7fcf;
+}
+
+#kontakt input,#kontakt textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    background:#1e3c72;
+    color:#e0f0ff;
+}
+
+#kontakt input[type="submit"]{
+    background:#3f7fcf;
+    color:white;
+    cursor:pointer;
+}
+
+#kontakt input[type="submit"]:hover{
+    background:#5a9fff;
+}
+
+/* --- FOOTER --- */
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(10,25,80,0.9);
+    color:#e0f0ff;
+    border-top:1px solid #3f7fcf;
+}
+
+/* --- RESPONSIVE --- */
+@media(max-width:900px){
+    .proizvod{
+        flex-direction:column;
+    }
+    .proizvod img,.proizvod div{
+        width:100%;
+    }
+    #aktivnostiContainer img{
+        max-width:90%;
+        width:100%;
+        height:auto;
+    }
+}
+
+/* --- RESPONSIVE NAVBAR --- */
+@media(max-width:800px){
+    .navbar{
+        flex-direction: column;    /* logo gore, linkovi ispod */
+        align-items: flex-start;
+        padding: 10px 20px;
+    }
+    .nav-links{
+        flex-direction: column;    /* linkovi jedan ispod drugog */
+        gap: 10px;
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <img src="logo.png" alt="Voda test">
+    <ul class="nav-links">
+        <li><a href="#kako-radi">Kako radi</a></li>
+        <li><a href="#Sigurnost vode">Sigurnost vode</a></li>
+        <li><a href="#Podrška">Podrška</a></li>
+        <li><a href="#Projekti">Projekti</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>Mjerenje kvaliteta vode</h1>
+</header>
+
+<!-- KAKO RADI -->
+<section id="kako-radi" style="text-align:center; padding:40px 20px;">
+    <h2>Kako funkcioniše sistem?</h2>
+    <div class="kako-radi-box" style="max-width:700px; margin:auto; line-height:1.8;">
+        <h3>Šta omogućava?</h3>
+        <p>Ovaj sistem omogućava kontinuirano praćenje kvaliteta vode u realnom vremenu.</p>
+        <p>Koristi više senzora koji su povezani na mikrokontroler <strong>Arduino Uno</strong>.</p>
+
+        <h3>Glavne komponente</h3>
+        <p>TDS sonda</p>
+        <p>TDS senzor modul</p>
+        <p>DS18B20 vodootporni temperaturni senzor</p>
+        <p>Mikrokontroler – Arduino Uno</p>
+        <p>LCD ekran</p>
+        <p>Napajanje (USB)</p>
+
+        <h3>Princip rada sistema</h3>
+        <p>Uranjanje senzora u vodu – TDS sonda i temperaturni senzor postavljaju se u vodu koju želimo analizirati.</p>
+        <p>Mjerenje parametara vode – TDS sonda mjeri električnu provodljivost, a temperaturni senzor temperaturu vode.</p>
+        <p>Slanje signala modulu i mikrokontroleru – TDS modul šalje signal Arduino Uno, dok temperaturni senzor šalje podatke o temperaturi.</p>
+        <p>Obrada podataka – Arduino obrađuje primljene podatke i izračunava TDS vrijednost uzimajući u obzir temperaturu vode.</p>
+        <p>Prikaz rezultata – Izračunate vrijednosti prikazuju se na LCD ekranu u realnom vremenu.</p>
+
+        <h3>Uloga</h3>
+        <p>Uloga ovog sistema je da omogući mjerenje osnovnih parametara kvaliteta vode pomoću senzora i mikrokontrolera. Sistem prikuplja podatke, obrađuje ih i prikazuje rezultate na ekranu u realnom vremenu.</p>
+    </div>
+</section>
+
+<!-- SIGURNOST VODE -->
+<section id="Sigurnost vode">
+    <h2>Da li je tvoja voda sigurna?</h2>
+    <div class="proizvod">
+        <img src="casa.png" alt="Čaša vode" class="casa-img">
+
+        <div>
+            <p>Kvalitet vode je veoma važan za zdravlje ljudi. Voda koju svakodnevno pijemo može sadržavati različite rastvorene minerale, soli ili druge čestice koje utiču na njen kvalitet...Iako voda može izgledati čisto, to ne znači uvijek da je potpuno sigurna za piće.</p>
+            <p>Zbog toga se koriste senzori koji mogu izmjeriti određene parametre vode, kao što su TDS vrijednost (količina rastvorenih materija) i temperatura vode. U našem projektu ove podatke prikupljaju TDS sonda i temperaturni senzor DS18B20 Waterproof Temperature Sensor, dok ih mikrokontroler Arduino Uno obrađuje i prikazuje na ekranu.</p>
+            <p>Mjerenjem ovih vrijednosti možemo dobiti osnovnu informaciju o stanju vode i procijeniti njen kvalitet. Ako je TDS vrijednost previsoka, to može značiti da voda sadrži veliku količinu rastvorenih materija i da njen kvalitet nije optimalan.</p>
+            <p>Naš sistem omogućava brzo i jednostavno testiranje vode, što može pomoći u boljem razumijevanju njenog kvaliteta.</p>
+        </div>
+    </div>
+
+    <style>
+    .casa-img{
+        width:500px !important;
+        height:auto !important;
+        border-radius:15px;
+        display:block;
+        margin:20px auto;
+    }
+    </style>
+</section>
+
+<!-- AKTIVNOSTI -->
+<section id="Projekti">
+    <h2>Projekti firme</h2>
+    <div id="aktivnostiContainer"></div>
+</section>
+
+<!-- PODRŠKA -->
+<section id="Podrška">
+<h2 style="text-align:center;color:white">Podrška</h2>
+<form id="support-form" style="max-width:400px;margin:auto;display:flex;flex-direction:column;gap:10px;">
+<input type="text" name="ime" placeholder="Ime" required style="padding:10px;border-radius:6px;border:none;">
+<input type="email" name="email" placeholder="Email" required style="padding:10px;border-radius:6px;border:none;">
+<textarea name="message" placeholder="Poruka" required style="padding:10px;border-radius:6px;border:none;height:120px;"></textarea>
+<button type="submit" style="background-color:#0b2a6b;color:white;padding:12px;border:none;border-radius:6px;font-size:16px;cursor:pointer;"> Pošalji </button>
+</form>
+<p id="emailStatus" style="text-align:center;"></p>
+</section>
+
+<footer>
+    © <span id="year"></span> Lamija Imamović<br>
+    © <span id="year"></span> Sajra Vejsilović<br>
+    JU Srednja ekonomska škola, Sarajevo
+</footer>
+
+<script>
+document.getElementById("year").innerText = new Date().getFullYear();
+</script>
+
+<!-- EMAIL JS -->
+<script>
+window.onload = function(){
+    const status = document.getElementById("emailStatus");
+    document.getElementById("contact-form")?.addEventListener("submit", function(e){
+        e.preventDefault();
+        this.contact_number.value = Math.random()*100000|0;
+        emailjs.sendForm("service_wjpu1oh","template_f2e3aco",this)
+        .then(()=>{status.style.display="block";status.style.color="lime";status.innerHTML="✅ Email uspješno poslan!";this.reset();},
+              ()=>{status.style.display="block";status.style.color="red";status.innerHTML="❌ Greška pri slanju.";});
+    });
+}
+</script>
+
+<!-- FIREBASE AKTIVNOSTI -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCfZi0ZQV-1XNrM5OfIVw2N-Zvfd4m5NQE",
+    authDomain: "ecoo-8cd60.firebaseapp.com",
+    projectId: "ecoo-8cd60",
+    storageBucket: "ecoo-8cd60.firebasestorage.app",
+    messagingSenderId: "49898867336",
+    appId: "1:49898867336:web:582dbaed6edd09cea5ed3d",
+    measurementId: "G-76N982BM56"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const container = document.getElementById("aktivnostiContainer");
+
+function createHTML(data){
+    const imgs = (data.slike||[]).map((u,i)=>`<img src="${u}" class="${i==0?'active':''}" style="max-width:300px; height:auto; border-radius:10px;">`).join("");
+    const txt = (data.tekst||[]).map(p=>`<p>${p}</p>`).join("");
+    return `<div class="aktivnost"><div class="slider">${imgs}<button class="prev">‹</button><button class="next">›</button></div><div class="tekst"><h3>${data.naslov}</h3>${txt}</div></div>`;
+}
+
+function initSliders(){
+    document.querySelectorAll(".slider").forEach(sl=>{
+        const imgs = sl.querySelectorAll("img"); let i=0;
+        sl.querySelector(".next").onclick=()=>{i=(i+1)%imgs.length; show();}
+        sl.querySelector(".prev").onclick=()=>{i=(i-1+imgs.length)%imgs.length; show();}
+        function show(){imgs.forEach(im=>im.classList.remove("active")); imgs[i].classList.add("active");}
+    });
+}
+
+async function load(){
+    const snap = await getDocs(collection(db,"aktivnosti"));
+    snap.forEach(d=>container.innerHTML+=createHTML(d.data()));
+    initSliders();
+}
+load();
+</script>
+
+</body>
+</html>
